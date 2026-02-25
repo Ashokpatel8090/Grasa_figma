@@ -1,0 +1,1815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GRASA — Longevity Through Gut Health</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Crimson+Pro:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════
+   TOKENS
+═══════════════════════════════════════ */
+:root{
+  --obsidian: #0c0b08;
+  --dark:     #141210;
+  --dark2:    #1c1a14;
+  --dark3:    #242018;
+  --cream:    #ede8df;
+  --warm:     #f6f2eb;
+  --parchment:#faf7f2;
+  --gold:     #c4a35a;
+  --gold-lt:  #dbbf7a;
+  --gold-dim: rgba(196,163,90,0.12);
+  --gold-glow:rgba(196,163,90,0.06);
+  --muted:    #7a7368;
+  --muted-lt: #a09880;
+  --border-dk:rgba(196,163,90,0.14);
+  --border-lt:#e8e2d8;
+  --green:    #4a7c59;
+  --red-soft: #a84030;
+  --display:  'Playfair Display', Georgia, serif;
+  --serif:    'Crimson Pro', Georgia, serif;
+  --mono:     'DM Mono', monospace;
+  --ease:     cubic-bezier(.22,.68,0,1.2);
+  --ease-out: cubic-bezier(.16,1,.3,1);
+}
+
+/* ═══════════════════════════════════════
+   RESET & BASE
+═══════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;scroll-behavior:smooth}
+body{
+  background:var(--dark);color:var(--cream);
+  font-family:var(--serif);font-weight:300;line-height:1.65;
+  overflow-x:hidden;
+}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:inherit;background:none;border:none;color:inherit}
+img{display:block;max-width:100%}
+
+/* ═══════════════════════════════════════
+   PAGE SYSTEM
+═══════════════════════════════════════ */
+.page{display:none}
+.page.active{display:block;animation:rise .5s var(--ease-out) both}
+@keyframes rise{
+  from{opacity:0;transform:translateY(22px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ═══════════════════════════════════════
+   NAVIGATION
+═══════════════════════════════════════ */
+nav{
+  position:sticky;top:0;z-index:300;
+  height:66px;
+  background:rgba(12,11,8,0.94);
+  border-bottom:1px solid var(--border-dk);
+  backdrop-filter:blur(16px);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 3rem;
+}
+.nav-wordmark{
+  display:flex;align-items:baseline;gap:.6rem;cursor:pointer;
+}
+.nav-wordmark span:first-child{
+  font-family:var(--display);font-size:1.45rem;font-weight:700;
+  color:var(--gold);letter-spacing:.18em;
+}
+.nav-wordmark span:last-child{
+  font-family:var(--mono);font-size:.5rem;letter-spacing:.2em;
+  color:rgba(196,163,90,.4);text-transform:uppercase;
+}
+.nav-links{display:flex;align-items:center;gap:.1rem}
+.nav-links button{
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(237,232,223,.42);padding:.3rem .85rem;
+  border-bottom:1.5px solid transparent;
+  transition:color .2s,border-color .2s;
+}
+.nav-links button:hover,.nav-links button.active{
+  color:var(--gold-lt);border-bottom-color:var(--gold);
+}
+.nav-cta{
+  margin-left:.9rem;
+  background:var(--gold)!important;
+  color:var(--obsidian)!important;
+  padding:.42rem 1.25rem!important;
+  border-radius:2px!important;
+  font-weight:500!important;
+  border-bottom:none!important;
+  letter-spacing:.14em!important;
+  transition:background .2s!important;
+}
+.nav-cta:hover{background:var(--gold-lt)!important}
+
+/* ═══════════════════════════════════════
+   SHARED COMPONENTS
+═══════════════════════════════════════ */
+.container{max-width:1160px;margin:0 auto;padding:0 2.5rem}
+.section{padding:6rem 0}
+.s-light{background:var(--parchment);color:var(--dark)}
+.s-warm{background:var(--warm);color:var(--dark)}
+.s-mid{background:var(--dark2)}
+.s-deep{background:var(--obsidian)}
+
+/* eyebrow label */
+.eyebrow{
+  display:inline-block;
+  font-family:var(--mono);font-size:.58rem;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1.2rem;
+}
+.eyebrow-dot::before{content:'◆  ';font-size:.45rem}
+
+/* headings */
+.display-xl{
+  font-family:var(--display);
+  font-size:clamp(3rem,5.5vw,5.2rem);
+  font-weight:500;line-height:1.06;
+  letter-spacing:-.01em;
+}
+.display-lg{
+  font-family:var(--display);
+  font-size:clamp(2.4rem,4vw,3.8rem);
+  font-weight:500;line-height:1.1;
+}
+.display-md{
+  font-family:var(--display);
+  font-size:clamp(1.9rem,3vw,2.7rem);
+  font-weight:500;line-height:1.15;
+}
+.display-sm{
+  font-family:var(--display);
+  font-size:1.35rem;font-weight:500;line-height:1.25;
+}
+em{font-style:italic;color:var(--gold-lt)}
+
+/* body copy */
+.body-lg{font-size:1.05rem;line-height:1.78}
+.body-md{font-size:.9rem;line-height:1.75}
+.body-sm{font-size:.8rem;line-height:1.7}
+
+/* gold divider */
+.g-rule{width:40px;height:1.5px;background:var(--gold);margin:1.4rem 0}
+.g-rule.center{margin-left:auto;margin-right:auto}
+
+/* buttons */
+.btn{
+  display:inline-block;
+  font-family:var(--mono);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;
+  padding:.9rem 2.1rem;border-radius:2px;cursor:pointer;
+  transition:all .2s var(--ease);
+}
+.btn-primary{background:var(--gold);color:var(--obsidian);border:1.5px solid var(--gold)}
+.btn-primary:hover{background:var(--gold-lt);border-color:var(--gold-lt);transform:translateY(-1px)}
+.btn-outline{background:transparent;color:var(--gold);border:1.5px solid rgba(196,163,90,.45)}
+.btn-outline:hover{border-color:var(--gold);background:var(--gold-dim)}
+.btn-outline-dk{background:transparent;color:rgba(237,232,223,.7);border:1.5px solid rgba(237,232,223,.2)}
+.btn-outline-dk:hover{border-color:var(--gold);color:var(--gold);background:var(--gold-glow)}
+
+/* section header block */
+.sec-intro{margin-bottom:3.5rem}
+.sec-intro.center{text-align:center}
+.sec-intro.center .g-rule{margin-left:auto;margin-right:auto}
+.sec-intro.center .body-lg{max-width:540px;margin-left:auto;margin-right:auto}
+.sec-intro .body-lg{max-width:520px}
+
+/* dark callout box */
+.callout-box{
+  background:var(--dark3);
+  border:1px solid var(--border-dk);
+  border-radius:3px;padding:2rem 2.2rem;
+}
+.callout-box.gold-border{border-color:rgba(196,163,90,.35)}
+
+/* tag chip */
+.chip{
+  display:inline-block;
+  font-family:var(--mono);font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;
+  background:var(--gold-dim);color:var(--gold);
+  padding:.18rem .6rem;border-radius:1px;
+}
+
+/* stat pair */
+.stat-pair{border-left:2px solid var(--gold);padding-left:1.2rem}
+.stat-pair .num{font-family:var(--display);font-size:2.5rem;color:var(--gold-lt);line-height:1}
+.stat-pair .lbl{font-family:var(--mono);font-size:.57rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:.3rem}
+
+/* ═══════════════════════════════════════
+   HOME HERO
+═══════════════════════════════════════ */
+.hero{
+  min-height:calc(100vh - 66px);
+  background:var(--obsidian);
+  display:grid;grid-template-columns:1fr 1fr;
+  align-items:center;
+  padding:0 3rem;
+  gap:2rem;
+  position:relative;overflow:hidden;
+}
+/* noise texture overlay */
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity:.6;pointer-events:none;
+}
+.hero-left{position:relative;z-index:2;padding:5rem 0}
+.hero-left .display-xl{margin-bottom:1.6rem}
+.hero-left .body-lg{color:rgba(237,232,223,.52);max-width:460px;margin-bottom:2.4rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+
+/* Animated orb field */
+.hero-right{position:relative;height:100%;min-height:580px;z-index:1}
+.orb-field{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.orb{
+  position:absolute;border-radius:50%;
+  border:1px solid rgba(196,163,90,.15);
+  animation:breathe var(--dur,6s) ease-in-out infinite;
+  animation-delay:var(--del,0s);
+}
+@keyframes breathe{
+  0%,100%{transform:scale(1) rotate(0deg);opacity:.5}
+  50%{transform:scale(1.06) rotate(3deg);opacity:.9}
+}
+.orb-1{width:420px;height:420px;--dur:7s;--del:0s;border-color:rgba(196,163,90,.08)}
+.orb-2{width:310px;height:310px;--dur:5.5s;--del:.9s;border-color:rgba(196,163,90,.14)}
+.orb-3{width:210px;height:210px;--dur:4.5s;--del:1.8s;border-color:rgba(196,163,90,.22)}
+.orb-4{width:120px;height:120px;--dur:3.5s;--del:2.4s;background:rgba(196,163,90,.05);border-color:rgba(196,163,90,.38)}
+.orb-5{width:50px;height:50px;--dur:2.5s;--del:3s;background:rgba(196,163,90,.12);border-color:rgba(196,163,90,.6)}
+
+/* floating data cards */
+.float-card{
+  position:absolute;
+  background:rgba(28,26,20,.85);
+  border:1px solid rgba(196,163,90,.2);
+  border-radius:3px;padding:.9rem 1.2rem;
+  backdrop-filter:blur(12px);
+  animation:float var(--fdur,5s) ease-in-out infinite;
+  animation-delay:var(--fdel,0s);
+}
+@keyframes float{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-7px)}
+}
+.float-card-lbl{font-family:var(--mono);font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+.float-card-val{font-family:var(--display);font-size:1.4rem;color:var(--gold-lt)}
+.float-card-sub{font-family:var(--mono);font-size:.52rem;color:rgba(237,232,223,.35);margin-top:.2rem}
+.fc-1{top:12%;right:3%;--fdur:5s;--fdel:0s}
+.fc-2{bottom:18%;left:5%;--fdur:6.5s;--fdel:1.4s}
+
+/* ═══════════════════════════════════════
+   HOME TICKER
+═══════════════════════════════════════ */
+.ticker-wrap{
+  overflow:hidden;white-space:nowrap;
+  background:var(--dark2);
+  border-top:1px solid var(--border-dk);
+  border-bottom:1px solid var(--border-dk);
+  padding:.8rem 0;
+}
+.ticker-track{
+  display:inline-block;
+  animation:ticker-scroll 32s linear infinite;
+}
+.ticker-track span{
+  font-family:var(--mono);font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);padding:0 2.2rem;
+}
+.ticker-sep{color:rgba(196,163,90,.28)!important;padding:0!important}
+@keyframes ticker-scroll{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+
+/* ═══════════════════════════════════════
+   HOME PILLARS
+═══════════════════════════════════════ */
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border-dk)}
+.pillar{
+  background:var(--dark2);
+  padding:2.8rem 2.2rem;
+  transition:background .25s;
+  position:relative;overflow:hidden;
+}
+.pillar::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:var(--gold);transform:scaleX(0);transform-origin:left;
+  transition:transform .35s var(--ease);
+}
+.pillar:hover{background:var(--dark3)}
+.pillar:hover::after{transform:scaleX(1)}
+.pillar-n{
+  font-family:var(--mono);font-size:2.5rem;font-weight:300;
+  color:rgba(196,163,90,.12);line-height:1;margin-bottom:1.2rem;
+}
+.pillar h3{font-family:var(--display);font-size:1.28rem;font-weight:500;margin-bottom:.7rem}
+.pillar p{font-size:.88rem;color:rgba(237,232,223,.48);line-height:1.72}
+
+/* ═══════════════════════════════════════
+   HOME — AUDIENCE PATHS
+═══════════════════════════════════════ */
+.aud-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.aud-card{
+  padding:2.8rem 2.2rem;border-right:1px solid var(--border-dk);
+  border-bottom:1px solid var(--border-dk);
+  cursor:pointer;transition:background .2s;position:relative;
+}
+.aud-card:hover{background:rgba(196,163,90,.04)}
+.aud-card-type{
+  font-family:var(--mono);font-size:.54rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:.7rem;
+}
+.aud-card h3{font-family:var(--display);font-size:1.18rem;font-weight:500;margin-bottom:.5rem}
+.aud-card p{font-size:.85rem;color:rgba(237,232,223,.42);line-height:1.68}
+.aud-arr{
+  position:absolute;bottom:1.6rem;right:1.8rem;
+  color:var(--gold);opacity:0;transition:opacity .2s,transform .2s;
+}
+.aud-card:hover .aud-arr{opacity:1;transform:translateX(4px)}
+
+/* ═══════════════════════════════════════
+   HOME STAT BAR
+═══════════════════════════════════════ */
+.stat-bar{
+  background:var(--obsidian);
+  border-top:1px solid var(--border-dk);
+  border-bottom:1px solid var(--border-dk);
+  display:grid;grid-template-columns:repeat(4,1fr);
+}
+.stat-bar-item{
+  padding:2.2rem 2rem;border-right:1px solid var(--border-dk);
+  position:relative;
+}
+.stat-bar-item:last-child{border-right:none}
+.stat-bar-num{
+  font-family:var(--display);font-size:2.6rem;font-weight:500;
+  color:var(--gold-lt);line-height:1;margin-bottom:.4rem;
+}
+.stat-bar-lbl{
+  font-family:var(--mono);font-size:.55rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:.5rem;
+}
+.stat-bar-desc{font-size:.8rem;color:rgba(237,232,223,.35);line-height:1.6}
+
+/* ═══════════════════════════════════════
+   HOME CTA STRIP
+═══════════════════════════════════════ */
+.cta-strip{
+  background:var(--dark2);
+  border-top:1px solid var(--border-dk);
+  padding:5rem 3rem;text-align:center;
+}
+.cta-strip .display-md{margin-bottom:.8rem}
+.cta-strip .body-lg{
+  color:rgba(237,232,223,.42);max-width:460px;
+  margin:0 auto 2.5rem;
+}
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+
+/* ═══════════════════════════════════════
+   SCIENCE PAGE (The Science)
+═══════════════════════════════════════ */
+.sci-hero{
+  background:var(--obsidian);
+  padding:6rem 3rem;
+  display:grid;grid-template-columns:1.1fr 1fr;gap:5rem;align-items:start;
+  position:relative;overflow:hidden;
+}
+.sci-hero::after{
+  content:'';position:absolute;
+  width:500px;height:500px;right:-150px;bottom:-100px;
+  background:radial-gradient(circle,rgba(196,163,90,.05) 0%,transparent 65%);
+  pointer-events:none;
+}
+/* bioage panel */
+.bioage-panel{
+  background:rgba(255,255,255,.025);
+  border:1px solid rgba(196,163,90,.18);
+  border-radius:3px;padding:1.8rem;
+  position:sticky;top:80px;
+}
+.bioage-label{
+  font-family:var(--mono);font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--muted);padding-bottom:.9rem;margin-bottom:1rem;
+  border-bottom:1px solid var(--border-dk);
+}
+.bio-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:.5rem 0;border-bottom:1px solid rgba(196,163,90,.07);
+}
+.bio-row:last-of-type{border-bottom:none}
+.bio-marker{font-family:var(--mono);font-size:.68rem;color:rgba(237,232,223,.38)}
+.bio-val{font-family:var(--mono);font-size:.75rem;font-weight:500}
+.val-bad{color:#e07a5f}
+.val-warn{color:var(--gold-lt)}
+.val-ok{color:#6aaa82}
+.bio-summary{
+  margin-top:1.2rem;
+  background:rgba(168,64,48,.15);border:1px solid rgba(168,64,48,.3);
+  border-radius:2px;padding:.9rem 1rem;
+  font-size:.8rem;color:rgba(237,232,223,.65);line-height:1.6;
+}
+
+/* three axis cards */
+.axis-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.axis-card{padding:2.2rem;border:1px solid var(--border-dk);border-radius:2px}
+.axis-tag{font-family:var(--mono);font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem}
+.axis-card h3{font-family:var(--display);font-size:1.18rem;font-weight:500;margin-bottom:.5rem}
+.axis-card p{font-size:.85rem;color:rgba(237,232,223,.48);line-height:1.72}
+.axis-card .outcome{
+  margin-top:1.1rem;padding-top:.9rem;border-top:1px solid var(--border-dk);
+  font-family:var(--mono);font-size:.58rem;letter-spacing:.1em;color:var(--gold);
+}
+
+/* inflammaging flow */
+.inf-flow{display:flex;gap:0;overflow-x:auto}
+.inf-node{
+  flex:1;min-width:130px;padding:1.4rem 1rem;text-align:center;
+  background:var(--dark3);border:1px solid var(--border-dk);
+  position:relative;
+}
+.inf-node+.inf-node::before{
+  content:'→';position:absolute;left:-10px;top:50%;transform:translateY(-50%);
+  color:var(--gold);font-size:.9rem;z-index:1;
+}
+.inf-step{font-family:var(--mono);font-size:.5rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+.inf-text{font-size:.78rem;color:rgba(237,232,223,.5);line-height:1.5}
+
+/* millet mechanism grid */
+.mech-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem}
+.mech-card{
+  padding:1.8rem;background:var(--dark3);
+  border:1px solid var(--border-dk);border-radius:2px;
+}
+.mech-card h4{font-family:var(--display);font-size:1.1rem;font-weight:500;margin-bottom:.4rem}
+.mech-card p{font-size:.83rem;color:rgba(237,232,223,.48);line-height:1.7}
+.mech-target{
+  margin-top:.8rem;
+  font-family:var(--mono);font-size:.54rem;letter-spacing:.12em;text-transform:uppercase;color:var(--green);
+}
+
+/* ═══════════════════════════════════════
+   PRODUCTS PAGE
+═══════════════════════════════════════ */
+.prod-hero{
+  background:var(--obsidian);padding:5rem 3rem;
+  border-bottom:1px solid var(--border-dk);
+}
+.prod-hero h1{max-width:600px;margin-bottom:1rem}
+.prod-hero p{color:rgba(237,232,223,.45);max-width:520px;font-size:.95rem;line-height:1.78;margin-bottom:2rem}
+
+.tab-bar{
+  display:flex;gap:0;
+  border:1px solid rgba(196,163,90,.25);
+  border-radius:2px;width:fit-content;margin-bottom:3.5rem;overflow:hidden;
+}
+.tab-btn{
+  font-family:var(--mono);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;
+  color:rgba(237,232,223,.38);padding:.6rem 1.5rem;
+  border-right:1px solid rgba(196,163,90,.18);
+  transition:all .2s;
+}
+.tab-btn:last-child{border-right:none}
+.tab-btn.on{background:var(--gold);color:var(--obsidian)}
+.tab-pane{display:none}
+.tab-pane.on{display:block}
+
+.prod-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.prod-card{
+  background:var(--dark2);border:1px solid var(--border-dk);
+  border-radius:2px;overflow:hidden;
+  transition:transform .22s,border-color .22s;
+}
+.prod-card:hover{transform:translateY(-3px);border-color:rgba(196,163,90,.3)}
+.prod-img{
+  height:155px;
+  background:linear-gradient(135deg,var(--dark3) 0%,var(--dark2) 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.6rem;position:relative;
+}
+.prod-badge{
+  position:absolute;top:.7rem;left:.7rem;
+  font-family:var(--mono);font-size:.5rem;letter-spacing:.14em;text-transform:uppercase;
+  background:var(--gold);color:var(--obsidian);padding:.16rem .55rem;border-radius:1px;
+}
+.prod-body{padding:1.4rem}
+.prod-body h3{font-family:var(--display);font-size:1.08rem;font-weight:500;margin-bottom:.22rem}
+.prod-sub{font-family:var(--mono);font-size:.54rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:.65rem}
+.prod-desc{font-size:.8rem;color:rgba(237,232,223,.42);line-height:1.65;margin-bottom:.85rem}
+.prod-tags{display:flex;flex-wrap:wrap;gap:.28rem;margin-bottom:1rem}
+.prod-foot{display:flex;justify-content:space-between;align-items:center;padding-top:.9rem;border-top:1px solid var(--border-dk)}
+.prod-price{font-family:var(--display);font-size:1.1rem;color:var(--cream)}
+.prod-price small{font-family:var(--mono);font-size:.52rem;color:var(--muted);display:block}
+.btn-cart{
+  font-family:var(--mono);font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;
+  background:var(--dark3);color:var(--cream);
+  padding:.46rem .9rem;border-radius:1px;
+  border:1px solid var(--border-dk);
+  transition:background .2s,border-color .2s;
+}
+.btn-cart:hover{background:var(--gold);color:var(--obsidian);border-color:var(--gold)}
+
+.pack-stack{display:flex;flex-direction:column;gap:1.4rem}
+.pack-card{
+  display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;
+  background:var(--dark3);border:1px solid var(--border-dk);
+  border-radius:2px;padding:2.2rem;
+  transition:border-color .2s;
+}
+.pack-card:hover{border-color:rgba(196,163,90,.32)}
+.pack-card.featured{border-color:rgba(196,163,90,.38);background:rgba(196,163,90,.04)}
+.pack-label{font-family:var(--mono);font-size:.54rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+.pack-card h3{font-family:var(--display);font-size:1.28rem;font-weight:500;margin-bottom:.5rem}
+.pack-card>div>p{font-size:.85rem;color:rgba(237,232,223,.45);line-height:1.72}
+.pack-price{font-family:var(--display);font-size:1.9rem;color:var(--gold-lt);margin-top:1rem}
+.pack-price small{font-family:var(--mono);font-size:.54rem;color:rgba(237,232,223,.3);letter-spacing:.1em;text-transform:uppercase;display:block;margin-top:.18rem}
+.pack-includes{list-style:none;margin-top:.4rem}
+.pack-includes li{font-size:.8rem;color:rgba(237,232,223,.5);padding:.28rem 0;border-bottom:1px solid rgba(196,163,90,.07)}
+.pack-includes li:last-child{border-bottom:none}
+.pack-includes li::before{content:'— ';color:var(--gold)}
+
+/* ═══════════════════════════════════════
+   PROGRAM PAGE
+═══════════════════════════════════════ */
+.prog-hero{
+  background:var(--obsidian);padding:5rem 3rem;text-align:center;
+}
+.prog-hero h1{margin:0 auto 1rem;max-width:700px}
+.prog-hero p{color:rgba(237,232,223,.42);max-width:520px;margin:0 auto 2rem;line-height:1.78;font-size:.95rem}
+
+.phases{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border-dk)}
+.ph-card{
+  background:var(--dark2);padding:2.5rem 2rem;
+  position:relative;overflow:hidden;
+}
+.ph-num{
+  position:absolute;top:-1rem;right:1rem;
+  font-family:var(--display);font-size:6rem;font-weight:700;
+  color:rgba(196,163,90,.05);line-height:1;pointer-events:none;
+}
+.ph-week{font-family:var(--mono);font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+.ph-card h3{font-family:var(--display);font-size:1.22rem;font-weight:500;margin-bottom:.7rem}
+.ph-card>p{font-size:.83rem;color:rgba(237,232,223,.45);line-height:1.72;margin-bottom:1.1rem}
+.ph-list{list-style:none}
+.ph-list li{font-size:.78rem;color:rgba(237,232,223,.4);padding:.24rem 0;border-bottom:1px solid rgba(196,163,90,.06)}
+.ph-list li:last-child{border-bottom:none}
+.ph-list li::before{content:'· ';color:var(--gold)}
+
+.outcomes{display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem}
+.out-card{
+  padding:1.6rem;background:var(--dark2);
+  border:1px solid var(--border-dk);border-radius:2px;
+}
+.out-marker{font-family:var(--mono);font-size:.58rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);margin-bottom:.6rem}
+.out-change{display:flex;align-items:center;gap:.6rem;margin-bottom:.7rem}
+.out-before{font-family:var(--mono);font-size:.72rem;color:#e07a5f}
+.out-after{font-family:var(--mono);font-size:.72rem;color:#6aaa82;font-weight:500}
+.out-arrow{color:var(--gold);font-size:.8rem}
+.out-desc{font-size:.78rem;color:rgba(237,232,223,.38);line-height:1.62}
+
+.pricing-card{
+  max-width:600px;margin:0 auto;
+  background:var(--dark3);border:1px solid rgba(196,163,90,.25);
+  border-radius:3px;padding:3rem;
+}
+.price-amount{font-family:var(--display);font-size:3rem;font-weight:500;color:var(--gold-lt)}
+.price-period{font-family:var(--mono);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:.3rem;margin-bottom:2rem}
+.price-list{list-style:none;margin-bottom:2rem}
+.price-list li{display:flex;gap:.8rem;align-items:flex-start;padding:.48rem 0;border-bottom:1px solid rgba(196,163,90,.08);font-size:.86rem;color:rgba(237,232,223,.62)}
+.price-list li:last-child{border-bottom:none}
+.check{color:var(--gold);font-size:.9rem;margin-top:.05rem;flex-shrink:0}
+.price-note{font-size:.72rem;color:rgba(237,232,223,.28);margin-top:1.2rem;line-height:1.65}
+
+/* ═══════════════════════════════════════
+   DOCTORS PAGE
+═══════════════════════════════════════ */
+.doc-hero{
+  background:var(--obsidian);padding:5rem 3rem;
+  display:grid;grid-template-columns:1.1fr 1fr;gap:5rem;align-items:start;
+}
+.ref-list{list-style:none;counter-reset:steps}
+.ref-item{
+  counter-increment:steps;
+  display:flex;gap:1.2rem;align-items:flex-start;
+  padding:1.1rem 0;border-bottom:1px solid var(--border-dk);
+}
+.ref-item:last-child{border-bottom:none}
+.ref-item::before{
+  content:counter(steps);
+  flex-shrink:0;
+  width:24px;height:24px;border-radius:50%;
+  background:var(--gold);color:var(--obsidian);
+  font-family:var(--mono);font-size:.6rem;font-weight:500;
+  display:flex;align-items:center;justify-content:center;
+  margin-top:.15rem;
+}
+.ref-body h4{font-size:.9rem;font-weight:500;margin-bottom:.28rem;font-family:var(--display)}
+.ref-body p{font-size:.82rem;color:rgba(237,232,223,.42);line-height:1.65}
+
+.promise-panel{
+  background:var(--dark3);border:1px solid var(--border-dk);
+  border-radius:2px;padding:1.8rem;margin-bottom:1.5rem;
+}
+.promise-panel h3{font-family:var(--display);font-size:1.08rem;font-weight:500;margin-bottom:.9rem}
+.promise-list{list-style:none}
+.promise-list li{font-size:.82rem;color:rgba(237,232,223,.48);padding:.35rem 0;border-bottom:1px solid var(--border-dk)}
+.promise-list li:last-child{border-bottom:none}
+.promise-list li::before{content:'✓ ';color:var(--green);font-weight:700}
+
+.ideal-panel{
+  background:rgba(196,163,90,.04);
+  border:1px solid rgba(196,163,90,.2);
+  border-radius:2px;padding:1.6rem;
+}
+.ideal-label{font-family:var(--mono);font-size:.54rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+
+/* ═══════════════════════════════════════
+   CORPORATE PAGE
+═══════════════════════════════════════ */
+.corp-hero{
+  background:var(--obsidian);
+  display:grid;grid-template-columns:1fr 1fr;
+  padding:5rem 3rem;gap:4rem;align-items:center;
+}
+.corp-hero h1{margin-bottom:1rem}
+.corp-hero p{color:rgba(237,232,223,.45);line-height:1.78;font-size:.95rem;margin-bottom:2rem}
+
+.corp-stats{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:rgba(196,163,90,.1)}
+.corp-stat{background:var(--dark3);padding:1.8rem;text-align:center}
+.corp-stat-num{font-family:var(--display);font-size:2.2rem;color:var(--gold-lt);line-height:1}
+.corp-stat-lbl{font-family:var(--mono);font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:.4rem}
+
+.offer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.offer-card{
+  padding:2rem;border:1px solid var(--border-dk);
+  background:var(--dark2);border-radius:2px;
+}
+.offer-icon{font-size:1.5rem;margin-bottom:.9rem}
+.offer-card h3{font-family:var(--display);font-size:1.1rem;font-weight:500;margin-bottom:.5rem}
+.offer-card p{font-size:.82rem;color:rgba(237,232,223,.45);line-height:1.7}
+
+.process-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.proc-step{text-align:center;padding:1.5rem 1rem}
+.proc-num{
+  font-family:var(--display);font-size:3rem;font-weight:500;
+  color:rgba(196,163,90,.18);line-height:1;margin-bottom:.6rem;
+}
+.proc-step h4{font-family:var(--display);font-size:1rem;font-weight:500;margin-bottom:.4rem}
+.proc-step p{font-size:.78rem;color:rgba(237,232,223,.4);line-height:1.65}
+
+/* ═══════════════════════════════════════
+   CONTACT PAGE
+═══════════════════════════════════════ */
+.contact-hero{background:var(--obsidian);padding:5rem 3rem}
+.contact-hero h1{margin-bottom:1rem;max-width:540px}
+.contact-hero p{color:rgba(237,232,223,.42);max-width:460px;line-height:1.78;font-size:.95rem}
+
+.contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;align-items:start}
+.form-wrap{
+  background:var(--parchment);color:var(--dark);
+  border-radius:3px;padding:2.5rem;
+}
+.form-wrap h2{font-family:var(--display);font-size:1.45rem;margin-bottom:.3rem}
+.form-sub{font-size:.8rem;color:var(--muted);margin-bottom:2rem}
+.fg{margin-bottom:1.1rem}
+.fg label{
+  display:block;
+  font-family:var(--mono);font-size:.55rem;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:.4rem;
+}
+.fg input,.fg select,.fg textarea{
+  width:100%;padding:.65rem .9rem;
+  border:1px solid var(--border-lt);border-radius:2px;
+  font-family:var(--serif);font-size:.9rem;color:var(--dark);
+  background:var(--warm);outline:none;
+  transition:border-color .2s;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold)}
+.fg textarea{resize:vertical;min-height:90px}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+
+.contact-info h2{font-family:var(--display);font-size:1.35rem;font-weight:500;margin-bottom:1.5rem}
+.cinfo-item{display:flex;gap:1rem;align-items:flex-start;padding:.85rem 0;border-bottom:1px solid var(--border-dk)}
+.cinfo-item:last-child{border-bottom:none}
+.cinfo-ico{font-size:.9rem;flex-shrink:0;margin-top:.1rem;opacity:.7}
+.cinfo-lbl{font-family:var(--mono);font-size:.54rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:.18rem}
+.cinfo-val{font-size:.86rem;color:rgba(237,232,223,.75)}
+
+.bring-box{
+  margin-top:1.8rem;
+  background:var(--dark3);border:1px solid rgba(196,163,90,.2);
+  border-radius:2px;padding:1.5rem;
+}
+.bring-box h3{font-family:var(--display);font-size:1rem;font-weight:500;margin-bottom:.5rem}
+.bring-box p{font-size:.8rem;color:rgba(237,232,223,.4);line-height:1.65;margin-bottom:1rem}
+
+/* ═══════════════════════════════════════
+   FOOTER
+═══════════════════════════════════════ */
+footer{
+  background:var(--obsidian);
+  border-top:1px solid var(--border-dk);
+  padding:4rem 3rem;
+  display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr 1fr;gap:2rem;
+}
+.foot-brand .wordmark{font-family:var(--display);font-size:1.35rem;color:var(--gold);letter-spacing:.16em}
+.foot-brand p{font-size:.78rem;color:rgba(237,232,223,.28);line-height:1.7;margin-top:.7rem;max-width:240px}
+.foot-brand .reg{
+  font-family:var(--mono);font-size:.5rem;letter-spacing:.07em;
+  color:rgba(237,232,223,.16);margin-top:.6rem;line-height:1.6;
+}
+.foot-col h4{
+  font-family:var(--mono);font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1rem;
+}
+.foot-col ul{list-style:none}
+.foot-col ul li{margin-bottom:.42rem}
+.foot-col ul li button,.foot-col ul li a{font-size:.78rem;color:rgba(237,232,223,.3);transition:color .2s}
+.foot-col ul li button:hover,.foot-col ul li a:hover{color:var(--gold-lt)}
+
+.foot-bottom{
+  background:var(--obsidian);border-top:1px solid rgba(196,163,90,.07);
+  padding:1rem 3rem;display:flex;justify-content:space-between;align-items:center;
+}
+.foot-bottom p{font-family:var(--mono);font-size:.5rem;letter-spacing:.09em;color:rgba(237,232,223,.18)}
+
+/* ═══════════════════════════════════════
+   RESPONSIVE
+═══════════════════════════════════════ */
+@media(max-width:1024px){
+  .hero,.sci-hero,.doc-hero,.corp-hero{grid-template-columns:1fr;padding:4rem 1.5rem}
+  .hero-right,.bioage-panel,.corp-stats{display:none}
+  .pillars,.axis-grid,.mech-grid,.phases,.outcomes,.offer-grid,.process-row{grid-template-columns:1fr}
+  .aud-grid{grid-template-columns:1fr 1fr}
+  .stat-bar{grid-template-columns:1fr 1fr}
+  .prod-grid{grid-template-columns:1fr 1fr}
+  .pack-card{grid-template-columns:1fr}
+  .contact-layout{grid-template-columns:1fr}
+  footer{grid-template-columns:1fr 1fr}
+  nav{padding:0 1.2rem}
+  .nav-links button{font-size:.55rem;padding:.3rem .6rem}
+}
+@media(max-width:640px){
+  .aud-grid,.prod-grid,.stat-bar{grid-template-columns:1fr}
+  .hero-btns,.cta-btns{flex-direction:column;align-items:flex-start}
+  .fg-row{grid-template-columns:1fr}
+  footer{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV ─────────────────────────────── -->
+<nav>
+  <div class="nav-wordmark" onclick="go('home')">
+    <span>GRASA</span>
+    <span>Longevity Through Gut Health</span>
+  </div>
+  <div class="nav-links">
+    <button onclick="go('home')"      id="n-home">Home</button>
+    <button onclick="go('science')"   id="n-science">The Science</button>
+    <button onclick="go('products')"  id="n-products">Products</button>
+    <button onclick="go('program')"   id="n-program">The Program</button>
+    <button onclick="go('doctors')"   id="n-doctors">For Doctors</button>
+    <button onclick="go('corporate')" id="n-corporate">Corporate</button>
+    <button onclick="go('contact')"   id="n-contact" class="nav-cta">Book Assessment</button>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════
+     HOME
+════════════════════════════════════ -->
+<div class="page active" id="page-home">
+
+  <section class="hero">
+    <div class="hero-left">
+      <div class="eyebrow eyebrow-dot">Delhi NCR · Gut Restoration · Longevity Science</div>
+      <h1 class="display-xl">
+        Your gut<br>is aging you.<br><em>We reverse that.</em>
+      </h1>
+      <div class="g-rule"></div>
+      <p class="body-lg">GRASA harnesses the ancient science of fermented millets to restore gut health — the root mechanism behind biological aging, chronic disease, and lost vitality. One six-week protocol. Measurable outcomes.</p>
+      <div class="hero-btns">
+        <button class="btn btn-primary" onclick="go('contact')">Book Free Assessment →</button>
+        <button class="btn btn-outline-dk" onclick="go('science')">Explore the Science</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="orb-field">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+        <div class="orb orb-5"></div>
+      </div>
+      <div class="float-card fc-1">
+        <div class="float-card-lbl">hsCRP after 6 weeks</div>
+        <div class="float-card-val">↓ 60%</div>
+        <div class="float-card-sub">Primary inflammaging marker</div>
+      </div>
+      <div class="float-card fc-2">
+        <div class="float-card-lbl">Microbiome diversity</div>
+        <div class="float-card-val">↑ Restored</div>
+        <div class="float-card-sub">1,000+ species — lost 40% by age 50</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <span>Anti-Aging</span><span class="ticker-sep"> · </span>
+      <span>Disease Reversal</span><span class="ticker-sep"> · </span>
+      <span>Longevity Through Gut Health</span><span class="ticker-sep"> · </span>
+      <span>Fermented Millet Science</span><span class="ticker-sep"> · </span>
+      <span>Gut Barrier Restoration</span><span class="ticker-sep"> · </span>
+      <span>Inflammaging Reduction</span><span class="ticker-sep"> · </span>
+      <span>Biological Age Reversal</span><span class="ticker-sep"> · </span>
+      <span>Microbiome Diversification</span><span class="ticker-sep"> · </span>
+      <span>6-Week Protocol</span><span class="ticker-sep"> · </span>
+      <span>Delhi NCR</span><span class="ticker-sep"> · </span>
+      <span>Anti-Aging</span><span class="ticker-sep"> · </span>
+      <span>Disease Reversal</span><span class="ticker-sep"> · </span>
+      <span>Longevity Through Gut Health</span><span class="ticker-sep"> · </span>
+      <span>Fermented Millet Science</span><span class="ticker-sep"> · </span>
+      <span>Gut Barrier Restoration</span><span class="ticker-sep"> · </span>
+      <span>Inflammaging Reduction</span><span class="ticker-sep"> · </span>
+      <span>Biological Age Reversal</span><span class="ticker-sep"> · </span>
+      <span>Microbiome Diversification</span><span class="ticker-sep"> · </span>
+      <span>6-Week Protocol</span><span class="ticker-sep"> · </span>
+      <span>Delhi NCR</span><span class="ticker-sep"> · </span>
+    </div>
+  </div>
+
+  <!-- Three Pillars -->
+  <section class="section s-deep" style="padding-top:0;padding-bottom:0">
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-n">01</div>
+        <h3>Longevity &amp; Anti-Aging</h3>
+        <p>Gut dysbiosis is the primary driver of inflammaging — chronic low-grade inflammation that accelerates cellular aging. Restore the gut, reverse the clock.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-n">02</div>
+        <h3>Disease Reversal</h3>
+        <p>Pre-diabetes, fatty liver, metabolic syndrome, cognitive fog — all share a common upstream origin: gut barrier dysfunction. We address the root. Disease markers improve as a consequence.</p>
+      </div>
+      <div class="pillar">
+        <div class="pillar-n">03</div>
+        <h3>Prevention First</h3>
+        <p>If your labs are still normal but your energy, sleep, or weight have shifted — your gut is already signalling. The earlier the intervention, the more complete the outcome.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Five Audiences -->
+  <section class="section s-mid" style="padding-top:0;padding-bottom:0">
+    <div style="padding:4rem 2.5rem 1.5rem;text-align:center">
+      <div class="eyebrow eyebrow-dot" style="display:block;text-align:center">Five audiences · One protocol</div>
+      <h2 class="display-md" style="margin-top:.6rem">Who GRASA is built for</h2>
+    </div>
+    <div class="aud-grid">
+      <div class="aud-card" onclick="go('program')">
+        <div class="aud-card-type">Metabolic Risk</div>
+        <h3>Urban executives with flagged labs</h3>
+        <p>HbA1c creeping up. Triglycerides elevated. Fatty liver mentioned. Your doctor said "watch it." GRASA is the structured intervention — not another supplement.</p>
+        <div class="aud-arr">→</div>
+      </div>
+      <div class="aud-card" onclick="go('science')">
+        <div class="aud-card-type">Longevity Seekers</div>
+        <h3>Professionals investing in healthspan</h3>
+        <p>Your labs are still normal. But your energy, sleep, and cognitive sharpness have shifted. You want the biological advantage — not just the absence of disease.</p>
+        <div class="aud-arr">→</div>
+      </div>
+      <div class="aud-card" onclick="go('corporate')">
+        <div class="aud-card-type">Corporate Wellness</div>
+        <h3>Companies investing in their people</h3>
+        <p>Metabolic risk is widespread, invisible, and expensive. GRASA's corporate program brings structured gut health to your workforce — with measurable outcomes.</p>
+        <div class="aud-arr">→</div>
+      </div>
+      <div class="aud-card" onclick="go('doctors')">
+        <div class="aud-card-type">Physician Referral</div>
+        <h3>Diabetologists &amp; Endocrinologists</h3>
+        <p>A clinical nutritional adjunct for your pre-diabetic and metabolic patients. Pharmacotherapy-compatible. Protocol-driven. Biomarker-reported at Week 3 and Week 6.</p>
+        <div class="aud-arr">→</div>
+      </div>
+      <div class="aud-card" onclick="go('products')">
+        <div class="aud-card-type">General Wellness</div>
+        <h3>Anyone who cares about gut health</h3>
+        <p>Start with our fermented millet products — no program commitment needed. Gut restoration begins with what you eat, daily, at every meal.</p>
+        <div class="aud-arr">→</div>
+      </div>
+      <div class="aud-card" style="cursor:default;background:rgba(196,163,90,.03)">
+        <div class="aud-card-type" style="color:rgba(196,163,90,.4)">Rooted In</div>
+        <h3 style="color:rgba(237,232,223,.6)">Ancient science.<br>Modern protocol.</h3>
+        <p>Fermented millets have supported South Asian gut health for millennia. GRASA applies controlled fermentation science to create clinically consistent, bioactive functional foods.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stat Bar -->
+  <div class="stat-bar">
+    <div class="stat-bar-item">
+      <div class="stat-bar-num">70%</div>
+      <div class="stat-bar-lbl">of immunity lives in the gut</div>
+      <div class="stat-bar-desc">GALT — gut-associated lymphoid tissue — is the body's largest immune organ.</div>
+    </div>
+    <div class="stat-bar-item">
+      <div class="stat-bar-num">90%</div>
+      <div class="stat-bar-lbl">of serotonin is made in the gut</div>
+      <div class="stat-bar-desc">The gut–brain axis regulates mood, sleep architecture, and cognitive reserve.</div>
+    </div>
+    <div class="stat-bar-item">
+      <div class="stat-bar-num">40%</div>
+      <div class="stat-bar-lbl">microbiome diversity lost by 50 in urban adults</div>
+      <div class="stat-bar-desc">Dysbiosis — not chronological age — is the primary driver of biological aging.</div>
+    </div>
+    <div class="stat-bar-item">
+      <div class="stat-bar-num">6</div>
+      <div class="stat-bar-lbl">weeks to measurable gut restoration</div>
+      <div class="stat-bar-desc">GRASA's protocol produces measurable biomarker change within the 6-week window.</div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-strip">
+    <div class="eyebrow eyebrow-dot">Delhi NCR · 6-Week Program</div>
+    <h2 class="display-md" style="margin-top:.6rem">Your gut health is your<br>longest-term investment.</h2>
+    <p class="body-lg">The free 20-minute metabolic assessment is the first step. No commitment. We review your health picture and tell you honestly whether GRASA is right for you.</p>
+    <div class="cta-btns">
+      <button class="btn btn-primary" onclick="go('contact')">Book Free Assessment →</button>
+      <button class="btn btn-outline" onclick="go('program')">See the 6-Week Protocol</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     THE SCIENCE
+════════════════════════════════════ -->
+<div class="page" id="page-science">
+
+  <section class="sci-hero">
+    <div>
+      <div class="eyebrow eyebrow-dot">The Science · Gut–Longevity Axis</div>
+      <h1 class="display-lg">Your gut is the clock.<br><em>Fermented millets</em><br>slow it down.</h1>
+      <div class="g-rule"></div>
+      <p class="body-lg" style="color:rgba(237,232,223,.5);margin-bottom:1.8rem">The gut microbiome is the primary regulator of biological aging, systemic inflammation, and chronic disease onset. This is not a wellness claim — it is one of the most replicated findings in modern biogerontology.</p>
+      <p class="body-md" style="color:rgba(237,232,223,.38);margin-bottom:2.2rem">Centenarian studies across cultures consistently identify a distinctive microbiome profile — higher microbial diversity, elevated SCFA producers, reduced pro-inflammatory Proteobacteria — compared to age-matched individuals with shorter healthspans.</p>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap">
+        <button class="btn btn-primary" onclick="go('program')">See the Protocol →</button>
+        <button class="btn btn-outline" onclick="go('contact')">Book Assessment</button>
+      </div>
+    </div>
+    <div class="bioage-panel">
+      <div class="bioage-label">// Biological Age Profile · Urban Adult 44</div>
+      <div class="bio-row"><span class="bio-marker">Chronological age</span><span class="bio-val" style="color:rgba(237,232,223,.7)">44 yrs</span></div>
+      <div class="bio-row"><span class="bio-marker">hsCRP (inflammaging)</span><span class="bio-val val-bad">4.2 mg/L ↑</span></div>
+      <div class="bio-row"><span class="bio-marker">Microbiome diversity</span><span class="bio-val val-bad">Low</span></div>
+      <div class="bio-row"><span class="bio-marker">Sleep quality (PSQI)</span><span class="bio-val val-warn">6 — Disturbed</span></div>
+      <div class="bio-row"><span class="bio-marker">Fasting glucose</span><span class="bio-val val-warn">108 mg/dL</span></div>
+      <div class="bio-row"><span class="bio-marker">Afternoon energy</span><span class="bio-val val-bad">Crash</span></div>
+      <div class="bio-row"><span class="bio-marker">Cognitive sharpness</span><span class="bio-val val-warn">Declining</span></div>
+      <div class="bio-row"><span class="bio-marker">Estimated biological age</span><span class="bio-val val-bad">52 yrs</span></div>
+      <div class="bio-summary"><strong style="color:#e07a5f">8 years older biologically than chronologically.</strong> Every marker traces upstream to gut dysbiosis and inflammaging. This is reversible.</div>
+    </div>
+  </section>
+
+  <!-- Vision & Mission -->
+  <section class="section s-light">
+    <div class="container">
+      <div class="sec-intro center">
+        <div class="eyebrow eyebrow-dot" style="color:var(--muted)">Who We Are &amp; Why We Exist</div>
+        <h2 class="display-md" style="margin-bottom:.5rem;color:var(--dark)">Vision &amp; Mission</h2>
+        <div class="g-rule center"></div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:start">
+        <!-- Vision -->
+        <div style="background:var(--dark);padding:2.8rem;border-radius:3px;border:1px solid rgba(196,163,90,.2);position:relative;overflow:hidden">
+          <div style="position:absolute;top:-1.5rem;right:1rem;font-family:var(--display);font-size:7rem;font-weight:700;color:rgba(196,163,90,.04);line-height:1;pointer-events:none">V</div>
+          <div class="eyebrow" style="margin-bottom:.6rem">Vision</div>
+          <h3 class="display-sm" style="color:var(--cream);margin-bottom:1rem;line-height:1.3">A world where no one ages faster than they have to.</h3>
+          <div class="g-rule"></div>
+          <p style="font-size:.92rem;color:rgba(237,232,223,.5);line-height:1.8;margin-top:.8rem">
+            We believe that biological aging is not inevitable — it is largely driven by a damaged gut, a depleted microbiome, and decades of food that the human body was never designed to eat. Our vision is a world where every person has access to the knowledge and the food to slow this process down, and where chronic disease is the exception, not the norm.
+          </p>
+        </div>
+        <!-- Mission -->
+        <div style="background:var(--dark);padding:2.8rem;border-radius:3px;border:1px solid rgba(196,163,90,.2);position:relative;overflow:hidden">
+          <div style="position:absolute;top:-1.5rem;right:1rem;font-family:var(--display);font-size:7rem;font-weight:700;color:rgba(196,163,90,.04);line-height:1;pointer-events:none">M</div>
+          <div class="eyebrow" style="margin-bottom:.6rem">Mission</div>
+          <h3 class="display-sm" style="color:var(--cream);margin-bottom:1rem;line-height:1.3">To reverse chronic disease and biological aging — one gut at a time — using the ancient science of fermented millets.</h3>
+          <div class="g-rule"></div>
+          <p style="font-size:.92rem;color:rgba(237,232,223,.5);line-height:1.8;margin-top:.8rem">
+            GRASA exists to make gut restoration accessible, clinically credible, and practically achievable for urban Indians. We do this through structured programs, proprietary fermented millet foods, and a physician-partnered care model that treats the root cause — not the downstream symptom.
+          </p>
+        </div>
+      </div>
+
+      <!-- Three Values -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:2rem">
+        <div style="padding:1.6rem;border:1px solid var(--border-lt);border-radius:2px;background:white">
+          <div class="eyebrow eyebrow-dot" style="color:var(--muted);margin-bottom:.5rem">Root Cause First</div>
+          <p style="font-size:.85rem;color:var(--muted);line-height:1.7">We do not manage symptoms. We fix the upstream mechanism — gut dysbiosis and inflammaging — and let the downstream improvements follow naturally.</p>
+        </div>
+        <div style="padding:1.6rem;border:1px solid var(--border-lt);border-radius:2px;background:white">
+          <div class="eyebrow eyebrow-dot" style="color:var(--muted);margin-bottom:.5rem">Ancient Wisdom, Modern Rigour</div>
+          <p style="font-size:.85rem;color:var(--muted);line-height:1.7">Fermented millets have fed and healed South Asia for millennia. We apply modern fermentation science and clinical monitoring to make this ancient knowledge consistently measurable.</p>
+        </div>
+        <div style="padding:1.6rem;border:1px solid var(--border-lt);border-radius:2px;background:white">
+          <div class="eyebrow eyebrow-dot" style="color:var(--muted);margin-bottom:.5rem">Measurable or It Doesn't Count</div>
+          <p style="font-size:.85rem;color:var(--muted);line-height:1.7">Every claim we make is trackable. Every program ends with a biomarker panel. We do not ask you to feel better and call it a result — we show you the numbers.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="sec-intro center">
+        <div class="eyebrow eyebrow-dot">Three Axes</div>
+        <h2 class="display-md" style="margin-bottom:.5rem">How the gut controls everything</h2>
+        <div class="g-rule center"></div>
+        <p class="body-lg" style="color:rgba(237,232,223,.45)">Three documented biological pathways connect gut health to longevity, disease, and the quality of every decade.</p>
+      </div>
+      <div class="axis-grid">
+        <div class="axis-card">
+          <div class="axis-tag">Axis A · Immunity</div>
+          <h3 class="display-sm">The Gut–Immune Axis</h3>
+          <div class="g-rule"></div>
+          <p>70% of the body's immune system resides in gut-associated lymphoid tissue (GALT). A diverse microbiome trains immune tolerance and suppresses autoimmune activation. Dysbiosis shifts immune tone toward chronic low-grade inflammation — the defining hallmark of biological aging.</p>
+          <div class="outcome">Longevity consequence → Immunosenescence drives age-related disease</div>
+        </div>
+        <div class="axis-card">
+          <div class="axis-tag">Axis B · Metabolism</div>
+          <h3 class="display-sm">The Gut–Metabolic Axis</h3>
+          <div class="g-rule"></div>
+          <p>Gut bacteria regulate energy harvest, insulin sensitivity, and lipid metabolism. SCFA-producing bacteria maintain mitochondrial efficiency. Their depletion — not excess calories — triggers insulin resistance, visceral fat, and metabolic syndrome.</p>
+          <div class="outcome">Longevity consequence → Mitochondrial efficiency is the determinant of biological age</div>
+        </div>
+        <div class="axis-card">
+          <div class="axis-tag">Axis C · Neurology</div>
+          <h3 class="display-sm">The Gut–Brain Axis</h3>
+          <div class="g-rule"></div>
+          <p>The enteric nervous system contains 500 million neurons and produces 90% of the body's serotonin. Gut dysbiosis correlates with elevated cortisol, disrupted sleep, and cognitive fog — all documented accelerants of biological aging.</p>
+          <div class="outcome">Longevity consequence → Sleep quality and cognitive reserve predict healthy lifespan</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section s-deep">
+    <div class="container">
+      <div class="sec-intro center">
+        <div class="eyebrow eyebrow-dot">Inflammaging</div>
+        <h2 class="display-md" style="margin-bottom:.5rem">The cascade that ages you</h2>
+        <div class="g-rule center"></div>
+        <p class="body-lg" style="color:rgba(237,232,223,.42)">"Inflammaging" is not a consequence of aging. It is a driver of it. And its origin, in the majority of urban adults, is gut barrier dysfunction.</p>
+      </div>
+      <div class="inf-flow">
+        <div class="inf-node"><div class="inf-step">Stage 1</div><div class="inf-text">Gut dysbiosis — microbiome diversity loss</div></div>
+        <div class="inf-node"><div class="inf-step">Stage 2</div><div class="inf-text">Leaky gut — LPS enters systemic circulation</div></div>
+        <div class="inf-node"><div class="inf-step">Stage 3</div><div class="inf-text">Systemic inflammation — NF-κB activation</div></div>
+        <div class="inf-node"><div class="inf-step">Stage 4</div><div class="inf-text">Mitochondrial dysfunction — energy collapse</div></div>
+        <div class="inf-node"><div class="inf-step">Stage 5</div><div class="inf-text">Disease — T2D, CVD, NAFLD, cognitive decline</div></div>
+      </div>
+      <p style="font-family:var(--mono);font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:rgba(196,163,90,.3);text-align:center;margin-top:1.5rem">GRASA intervenes at Stages 1 &amp; 2 — the origin — not Stage 5</p>
+    </div>
+  </section>
+
+  <section class="section s-mid">
+    <div class="container">
+      <div class="sec-intro center">
+        <div class="eyebrow eyebrow-dot">Why Fermented Millets</div>
+        <h2 class="display-md" style="margin-bottom:.5rem">Five mechanisms. One food category.</h2>
+        <div class="g-rule center"></div>
+        <p class="body-lg" style="color:rgba(237,232,223,.42)">No other single dietary intervention acts simultaneously across the full inflammaging cascade. This is why GRASA is built around fermented millets — not supplements, powders, or generic advice.</p>
+      </div>
+      <div class="mech-grid">
+        <div class="mech-card">
+          <h4>SCFA Generation</h4>
+          <div class="g-rule" style="margin:.5rem 0 .8rem"></div>
+          <p>Fermentation produces butyrate — the primary fuel for colonocytes and upregulator of tight-junction proteins (claudin-1, occludin, ZO-1). Directly halts LPS translocation. Reverses leaky gut at the molecular level.</p>
+          <div class="mech-target">Targets → Stages 1, 2, 3</div>
+        </div>
+        <div class="mech-card">
+          <h4>Microbiome Diversification</h4>
+          <div class="g-rule" style="margin:.5rem 0 .8rem"></div>
+          <p>Live fermentation cultures and prebiotic millet fibre selectively feed SCFA-producing Firmicutes, shifting microbial ecology away from pro-inflammatory Proteobacteria dominance. Restores immune regulation.</p>
+          <div class="mech-target">Targets → Stage 1</div>
+        </div>
+        <div class="mech-card">
+          <h4>Glycaemic Load Reduction</h4>
+          <div class="g-rule" style="margin:.5rem 0 .8rem"></div>
+          <p>Millet GI: 35–55 vs. white rice 72–89. Fermentation further reduces effective GI by partial carbohydrate pre-digestion. Dampened post-prandial glucose spikes reduce glycation and oxidative stress driving mitochondrial aging.</p>
+          <div class="mech-target">Targets → Stages 4, 5</div>
+        </div>
+        <div class="mech-card">
+          <h4>Mineral Bioavailability</h4>
+          <div class="g-rule" style="margin:.5rem 0 .8rem"></div>
+          <p>Fermentation degrades phytic acid by 40–70%, unlocking zinc and magnesium. Zinc is required for insulin receptor tyrosine kinase function. Magnesium deficiency independently correlates with elevated CRP and accelerated cognitive aging.</p>
+          <div class="mech-target">Targets → Stages 4, 5</div>
+        </div>
+        <div class="mech-card">
+          <h4>Polyphenol Density</h4>
+          <div class="g-rule" style="margin:.5rem 0 .8rem"></div>
+          <p>Kodo and Browntop millets carry dense polyphenol and flavonoid concentrations that act as direct NF-κB pathway suppressors and anti-inflammaging agents — independent of the microbiome pathway.</p>
+          <div class="mech-target">Targets → Stages 3, 4</div>
+        </div>
+        <div class="mech-card" style="background:rgba(196,163,90,.06);border-color:rgba(196,163,90,.25)">
+          <h4 style="color:var(--gold-lt)">Why fermentation specifically?</h4>
+          <div class="g-rule" style="margin:.5rem 0 .8rem"></div>
+          <p>Raw millets carry benefit. Fermented millets are clinically superior: phytate degradation unlocks minerals, live cultures directly inoculate the gut, and partial pre-digestion lowers effective GI beyond the grain's raw index. GRASA uses only controlled, standardised fermentation — not incidental souring — for consistent bioactive yield.</p>
+          <div class="mech-target" style="color:var(--gold)">The fermentation difference →</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-strip">
+    <div class="eyebrow eyebrow-dot">The intervention</div>
+    <h2 class="display-md" style="margin-top:.6rem">The gut is where<br>longevity begins.</h2>
+    <p class="body-lg">Six weeks. Fermented millets. Measurable outcomes. Delhi NCR.</p>
+    <div class="cta-btns">
+      <button class="btn btn-primary" onclick="go('contact')">Book Free Assessment →</button>
+      <button class="btn btn-outline" onclick="go('program')">See the 6-Week Protocol</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     PRODUCTS
+════════════════════════════════════ -->
+<div class="page" id="page-products">
+  <section class="prod-hero">
+    <div class="container">
+      <div class="eyebrow eyebrow-dot">GRASA Products</div>
+      <h1 class="display-lg">Fermented millet foods<br>designed for gut restoration<br>and longevity.</h1>
+      <p>Available as standalone retail products or as structured protocol packs bundled with the 6-week program. FSSAI registered. Developed under clinical oversight.</p>
+      <div class="tab-bar">
+        <button class="tab-btn on" onclick="switchTab('retail',this)">Retail Products</button>
+        <button class="tab-btn" onclick="switchTab('packs',this)">Program Packs</button>
+      </div>
+
+      <div class="tab-pane on" id="tab-retail">
+        <div class="prod-grid">
+          <div class="prod-card">
+            <div class="prod-img">🫙<div class="prod-badge">Best Seller</div></div>
+            <div class="prod-body">
+              <h3>Fermented Millet Batter</h3>
+              <div class="prod-sub">Ready-to-cook · 500g</div>
+              <p class="prod-desc">Live-fermented foxtail and pearl millet batter. SCFA-generating, gut-restorative, low-GI. Dosa or uttapam base. No preservatives.</p>
+              <div class="prod-tags"><span class="chip">Gut Barrier</span><span class="chip">Low GI</span><span class="chip">SCFA</span></div>
+              <div class="prod-foot"><div class="prod-price">₹380<small>Per unit</small></div><button class="btn-cart">Add to Cart</button></div>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">🌾<div class="prod-badge">Clinical Pick</div></div>
+            <div class="prod-body">
+              <h3>Metabolic Millet Mix</h3>
+              <div class="prod-sub">Dry blend · 400g</div>
+              <p class="prod-desc">Precision blend of browntop, kodo, and foxtail. Formulated for triglyceride reduction, visceral fat management, and inflammaging reduction.</p>
+              <div class="prod-tags"><span class="chip">Anti-Aging</span><span class="chip">Triglycerides</span></div>
+              <div class="prod-foot"><div class="prod-price">₹420<small>Per unit</small></div><button class="btn-cart">Add to Cart</button></div>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">🍞<div class="prod-badge">New</div></div>
+            <div class="prod-body">
+              <h3>Fermented Millet Bread</h3>
+              <div class="prod-sub">Baked · 400g loaf</div>
+              <p class="prod-desc">Slow-fermented sorghum and pearl millet. GI-tested, gluten-free. A functional breakfast that actively contributes to gut restoration.</p>
+              <div class="prod-tags"><span class="chip">Gluten-Free</span><span class="chip">Low GI</span><span class="chip">Gut Repair</span></div>
+              <div class="prod-foot"><div class="prod-price">₹340<small>Per loaf</small></div><button class="btn-cart">Add to Cart</button></div>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">🥣<div class="prod-badge">High Fibre</div></div>
+            <div class="prod-body">
+              <h3>Gut-Repair Porridge Base</h3>
+              <div class="prod-sub">Dry blend · 350g</div>
+              <p class="prod-desc">Browntop and kodo millet — highest dietary fibre in the GRASA range. Formulated for Phase 1 gut seeding and morning glycaemic control.</p>
+              <div class="prod-tags"><span class="chip">Gut Seeding</span><span class="chip">Phase 1</span></div>
+              <div class="prod-foot"><div class="prod-price">₹360<small>Per unit</small></div><button class="btn-cart">Add to Cart</button></div>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">🌿</div>
+            <div class="prod-body">
+              <h3>Ambali Fermented Drink</h3>
+              <div class="prod-sub">Concentrate · 300ml</div>
+              <p class="prod-desc">Traditional South Indian fermented millet drink adapted for gut restoration. Rich in SCFAs and live cultures. Consumed before the evening meal.</p>
+              <div class="prod-tags"><span class="chip">SCFA Rich</span><span class="chip">Probiotic</span></div>
+              <div class="prod-foot"><div class="prod-price">₹290<small>Per unit</small></div><button class="btn-cart">Add to Cart</button></div>
+            </div>
+          </div>
+          <div class="prod-card">
+            <div class="prod-img">🫘<div class="prod-badge">Protein</div></div>
+            <div class="prod-body">
+              <h3>Millet Crunchies</h3>
+              <div class="prod-sub">Snack · 150g</div>
+              <p class="prod-desc">Roasted foxtail and proso millet. High protein, no added sugar. Mid-meal glucose stabiliser for urban professionals — replaces processed snacking.</p>
+              <div class="prod-tags"><span class="chip">Protein</span><span class="chip">Snack Replacement</span></div>
+              <div class="prod-foot"><div class="prod-price">₹220<small>Per pack</small></div><button class="btn-cart">Add to Cart</button></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tab-pane" id="tab-packs">
+        <div class="pack-stack">
+          <div class="pack-card featured">
+            <div>
+              <div class="pack-label">⭐ Full Protocol</div>
+              <h3>6-Week Gut Restoration &amp; Longevity Pack</h3>
+              <p>The complete product bundle for the full GRASA program. Calibrated to your biomarkers at assessment. Three bi-weekly phase boxes — each aligned to the protocol phase.</p>
+              <div class="pack-price">₹3,800 – ₹5,200<small>Per phase · as part of 6-week program</small></div>
+              <br>
+              <button class="btn btn-primary" onclick="go('contact')" style="margin-top:1rem">Book Assessment to Enrol →</button>
+            </div>
+            <div>
+              <div class="pack-label" style="margin-bottom:.7rem">Each Phase Box Includes</div>
+              <ul class="pack-includes">
+                <li>Phase-calibrated millet blend (400g)</li>
+                <li>Fermented batter (2 × 500g)</li>
+                <li>Ambali fermented drink concentrate (300ml)</li>
+                <li>Crunchies snack packs (4 × 150g)</li>
+                <li>Phase meal timing &amp; gut protocol guide</li>
+                <li>Glucose monitoring protocol card</li>
+                <li>WhatsApp access to nutrition clinician</li>
+              </ul>
+            </div>
+          </div>
+          <div class="pack-card">
+            <div>
+              <div class="pack-label">Starter — Weeks 1 &amp; 2</div>
+              <h3>Gut Seeding Starter Pack</h3>
+              <p>Begin Phase 1 gut barrier repair before committing to the full 6-week program. Includes Phase 1 products and two clinical check-in calls.</p>
+              <div class="pack-price">₹4,200<small>One-time · 2-week supply</small></div>
+              <br>
+              <button class="btn btn-outline" onclick="go('contact')" style="margin-top:1rem;font-size:.58rem;padding:.75rem 1.5rem">Order via Assessment →</button>
+            </div>
+            <div>
+              <div class="pack-label" style="margin-bottom:.7rem">Pack Includes</div>
+              <ul class="pack-includes">
+                <li>Gut-Repair Porridge Base (2 × 350g)</li>
+                <li>Fermented Millet Batter (500g)</li>
+                <li>Ambali Fermented Drink (300ml)</li>
+                <li>Phase 1 dietary protocol guide</li>
+                <li>2 × nutrition clinician check-ins</li>
+                <li>Week 2 gut symptom review call</li>
+              </ul>
+            </div>
+          </div>
+          <div class="pack-card">
+            <div>
+              <div class="pack-label">Corporate Wellness</div>
+              <h3>Office Metabolic Bundle</h3>
+              <p>For corporate wellness programs. Minimum 10 employees. Delivered to office address in Delhi NCR monthly.</p>
+              <div class="pack-price">₹1,800<small>Per employee · per month · min. 10 units</small></div>
+              <br>
+              <a href="/cdn-cgi/l/email-protection#96fff8f0f9d6f1e4f7e5f7f0f9f9f2e5b8f5f9fba9e5e3f4fcf3f5e2abd5f9e4e6f9e4f7e2f3b6c6f7f5fdb6dff8e7e3ffe4ef" class="btn btn-outline" style="margin-top:1rem;font-size:.58rem;padding:.75rem 1.5rem;display:inline-block">Email for Corporate Pricing →</a>
+            </div>
+            <div>
+              <div class="pack-label" style="margin-bottom:.7rem">Per Employee Monthly Pack</div>
+              <ul class="pack-includes">
+                <li>Metabolic Millet Mix (400g)</li>
+                <li>Crunchies (4 × 150g)</li>
+                <li>Fermented Millet Batter (500g)</li>
+                <li>Metabolic risk guide (personalised)</li>
+                <li>Monthly group Q&amp;A with GRASA clinician</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- ════════════════════════════════════
+     THE PROGRAM
+════════════════════════════════════ -->
+<div class="page" id="page-program">
+
+  <section class="prog-hero">
+    <div class="eyebrow eyebrow-dot">Gut Restoration &amp; Longevity Programs · Delhi NCR</div>
+    <h1 class="display-lg" style="margin-top:.6rem">Three programs.<br>One root cause.<br><em>Your pace.</em></h1>
+    <p>Each program follows the same proven gut restoration science. The duration determines the depth — how far we take the restoration, how complex the conditions we address, and how comprehensively we track your outcomes.</p>
+    <button class="btn btn-primary" onclick="go('contact')">Book Free Assessment →</button>
+  </section>
+
+  <!-- Program Comparison Cards -->
+  <section class="section s-deep" style="padding-top:0;padding-bottom:0">
+    <div style="padding:3.5rem 2.5rem 2rem;text-align:center">
+      <div class="eyebrow eyebrow-dot">Choose Your Program</div>
+      <h2 class="display-md" style="margin-top:.6rem">Longer = deeper restoration.</h2>
+      <p class="body-md" style="color:rgba(237,232,223,.4);max-width:500px;margin:.6rem auto 0">All three programs address the same root cause. The 9 and 12-week programs go further — more conditions, more consultations, deeper biomarker tracking, more complete outcome.</p>
+    </div>
+
+    <!-- Program Cards -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(196,163,90,.1);margin:0 2.5rem 3rem">
+
+      <!-- 6 Week -->
+      <div style="background:var(--dark2);padding:2.2rem 2rem;display:flex;flex-direction:column">
+        <div class="eyebrow" style="margin-bottom:.4rem">Entry · Foundation</div>
+        <h3 class="display-sm" style="color:var(--cream);margin-bottom:.2rem">6-Week Program</h3>
+        <div style="font-family:var(--mono);font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem">Gut Seeding &amp; Inflammation Reset</div>
+        <div style="margin-bottom:1.4rem">
+          <div style="font-family:var(--mono);font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem">Full price</div>
+          <div style="font-family:var(--display);font-size:1.3rem;color:rgba(237,232,223,.3);text-decoration:line-through">₹42,000</div>
+          <div style="font-family:var(--display);font-size:2.2rem;color:var(--gold-lt);line-height:1.1">₹21,000</div>
+          <div style="font-family:var(--mono);font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-top:.2rem">50% launch discount</div>
+        </div>
+        <div style="font-size:.82rem;color:rgba(237,232,223,.45);line-height:1.7;margin-bottom:1.4rem">
+          Best for patients with early metabolic risk — elevated HbA1c, mild fatty liver, high triglycerides — or healthy professionals starting their longevity journey.
+        </div>
+        <div style="font-family:var(--mono);font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem">What's included</div>
+        <ul style="list-style:none;margin-bottom:1.6rem;flex:1">
+          <li style="font-size:.8rem;color:rgba(237,232,223,.5);padding:.28rem 0;border-bottom:1px solid rgba(196,163,90,.08)">· 3 phases of gut restoration (2 weeks each)</li>
+          <li style="font-size:.8rem;color:rgba(237,232,223,.5);padding:.28rem 0;border-bottom:1px solid rgba(196,163,90,.08)">· 6 weekly clinical consultations</li>
+          <li style="font-size:.8rem;color:rgba(237,232,223,.5);padding:.28rem 0;border-bottom:1px solid rgba(196,163,90,.08)">· Week 3 midpoint biomarker review</li>
+          <li style="font-size:.8rem;color:rgba(237,232,223,.5);padding:.28rem 0;border-bottom:1px solid rgba(196,163,90,.08)">· Week 6 full biomarker panel</li>
+          <li style="font-size:.8rem;color:rgba(237,232,223,.5);padding:.28rem 0;border-bottom:1px solid rgba(196,163,90,.08)">· Fermented millet product supply</li>
+          <li style="font-size:.8rem;color:rgba(237,232,223,.5);padding:.28rem 0">· Physician-shareable outcome report</li>
+        </ul>
+        <div style="font-family:var(--mono);font-size:.54rem;letter-spacing:.12em;color:var(--muted);margin-bottom:.8rem">Conditions addressed</div>
+        <div style="display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:1.4rem">
+          <span class="chip">Pre-diabetes</span><span class="chip">Fatty liver Gr.1</span><span class="chip">High TG</span><span class="chip">Low energy</span><span class="chip">Longevity start</span>
+        </div>
+        <button class="btn btn-outline" onclick="go('contact')" style="width:100%;justify-content:center;text-align:center">Start with 6 Weeks →</button>
+      </div>
+
+      <!-- 9 Week — FEATURED -->
+      <div style="background:rgba(196,163,90,.06);padding:2.2rem 2rem;display:flex;flex-direction:column;border-left:1px solid rgba(196,163,90,.35);border-right:1px solid rgba(196,163,90,.35);position:relative">
+        <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold)"></div>
+        <div style="position:absolute;top:.8rem;right:1rem;font-family:var(--mono);font-size:.5rem;letter-spacing:.16em;text-transform:uppercase;background:var(--gold);color:var(--obsidian);padding:.16rem .55rem;border-radius:1px">Most Popular</div>
+        <div class="eyebrow" style="margin-bottom:.4rem">Intermediate · Deep Restoration</div>
+        <h3 class="display-sm" style="color:var(--cream);margin-bottom:.2rem">9-Week Program</h3>
+        <div style="font-family:var(--mono);font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem">Gut Restoration + Metabolic Correction</div>
+        <div style="margin-bottom:1.4rem">
+          <div style="font-family:var(--mono);font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem">Full price</div>
+          <div style="font-family:var(--display);font-size:1.3rem;color:rgba(237,232,223,.3);text-decoration:line-through">₹63,000</div>
+          <div style="font-family:var(--display);font-size:2.2rem;color:var(--gold-lt);line-height:1.1">₹31,500</div>
+          <div style="font-family:var(--mono);font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-top:.2rem">50% launch discount</div>
+        </div>
+        <div style="font-size:.82rem;color:rgba(237,232,223,.45);line-height:1.7;margin-bottom:1.4rem">
+          For patients with established metabolic conditions — confirmed pre-diabetes, Grade 2 fatty liver, dyslipidaemia — who need deeper correction and more sustained clinical support.
+        </div>
+        <div style="font-family:var(--mono);font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem">What's included</div>
+        <ul style="list-style:none;margin-bottom:1.6rem;flex:1">
+          <li style="font-size:.8rem;color:rgba(237,232,223,.5);padding:.28rem 0;border-bottom:1px solid rgba(196,163,90,.08)">· All 6-week program content, plus:</li>
+          <li style="font-size:.8rem;color:rgba(237,232,223,.5);padding:.28rem 0;border-bottom:1px solid rgba(196,163,90,.08)">· Weeks 7–9: Metabolic deepening phase</li>
+          <li style="font-size:.8rem;color:rgba(237,232,223,.5);padding:.28rem 0;border-bottom:1px solid rgba(196,163,90,.08)">· 9 weekly consultations (3 additional)</li>
+          <li style="font-size:.8rem;color:rgba(237,232,223,.5);padding:.28rem 0;border-bottom:1px solid rgba(196,163,90,.08)">· Week 6 + Week 9 biomarker panels</li>
+          <li style="font-size:.8rem;color:rgba(237,232,223,.5);padding:.28rem 0;border-bottom:1px solid rgba(196,163,90,.08)">· Advanced glucose pattern analysis</li>
+          <li style="font-size:.8rem;color:rgba(237,232,223,.5);padding:.28rem 0">· Expanded fermented millet protocol</li>
+        </ul>
+        <div style="font-family:var(--mono);font-size:.54rem;letter-spacing:.12em;color:var(--muted);margin-bottom:.8rem">Conditions addressed</div>
+        <div style="display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:1.4rem">
+          <span class="chip">Pre-diabetes</span><span class="chip">Fatty liver Gr.1-2</span><span class="chip">Dyslipidaemia</span><span class="chip">Metabolic syndrome</span><span class="chip">Chronic fatigue</span>
+        </div>
+        <button class="btn btn-primary" onclick="go('contact')" style="width:100%;justify-content:center;text-align:center">Start with 9 Weeks →</button>
+      </div>
+
+      <!-- 12 Week -->
+      <div style="background:var(--dark2);padding:2.2rem 2rem;display:flex;flex-direction:column">
+        <div class="eyebrow" style="margin-bottom:.4rem">Advanced · Complete Reversal</div>
+        <h3 class="display-sm" style="color:var(--cream);margin-bottom:.2rem">12-Week Program</h3>
+        <div style="font-family:var(--mono);font-size:.55rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:1.2rem">Full Gut–Longevity Transformation</div>
+        <div style="margin-bottom:1.4rem">
+          <div style="font-family:var(--mono);font-size:.52rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem">Full price</div>
+          <div style="font-family:var(--display);font-size:1.3rem;color:rgba(237,232,223,.3);text-decoration:line-through">₹84,000</div>
+          <div style="font-family:var(--display);font-size:2.2rem;color:var(--gold-lt);line-height:1.1">₹42,000</div>
+          <div style="font-family:var(--mono);font-size:.52rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-top:.2rem">50% launch discount</div>
+        </div>
+        <div style="font-size:.82rem;color:rgba(237,232,223,.45);line-height:1.7;margin-bottom:1.4rem">
+          For complex presentations — multiple metabolic conditions, significant biological age gap, or patients seeking the most complete gut-longevity transformation with maximum clinical depth.
+        </div>
+        <div style="font-family:var(--mono);font-size:.56rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem">What's included</div>
+        <ul style="list-style:none;margin-bottom:1.6rem;flex:1">
+          <li style="font-size:.8rem;color:rgba(237,232,223,.5);padding:.28rem 0;border-bottom:1px solid rgba(196,163,90,.08)">· All 9-week program content, plus:</li>
+          <li style="font-size:.8rem;color:rgba(237,232,223,.5);padding:.28rem 0;border-bottom:1px solid rgba(196,163,90,.08)">· Weeks 10–12: Longevity architecture phase</li>
+          <li style="font-size:.8rem;color:rgba(237,232,223,.5);padding:.28rem 0;border-bottom:1px solid rgba(196,163,90,.08)">· 12 weekly consultations (full program)</li>
+          <li style="font-size:.8rem;color:rgba(237,232,223,.5);padding:.28rem 0;border-bottom:1px solid rgba(196,163,90,.08)">· Week 6 + Week 9 + Week 12 panels</li>
+          <li style="font-size:.8rem;color:rgba(237,232,223,.5);padding:.28rem 0;border-bottom:1px solid rgba(196,163,90,.08)">· Biological age reversal assessment</li>
+          <li style="font-size:.8rem;color:rgba(237,232,223,.5);padding:.28rem 0">· Lifetime dietary framework handoff</li>
+        </ul>
+        <div style="font-family:var(--mono);font-size:.54rem;letter-spacing:.12em;color:var(--muted);margin-bottom:.8rem">Conditions addressed</div>
+        <div style="display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:1.4rem">
+          <span class="chip">Complex metabolic</span><span class="chip">Fatty liver Gr.2</span><span class="chip">Multiple conditions</span><span class="chip">Bio age reversal</span><span class="chip">Cognitive fog</span>
+        </div>
+        <button class="btn btn-outline" onclick="go('contact')" style="width:100%;justify-content:center;text-align:center">Start with 12 Weeks →</button>
+      </div>
+
+    </div>
+
+    <!-- Pricing note -->
+    <div style="text-align:center;padding:0 2.5rem 3rem">
+      <p style="font-family:var(--mono);font-size:.58rem;letter-spacing:.12em;color:rgba(237,232,223,.3)">50% launch discount applied automatically · Free 20-minute assessment before any commitment · Delhi NCR only</p>
+    </div>
+  </section>
+
+  <!-- What's the Same Across All Programs -->
+  <section class="section s-mid">
+    <div class="container">
+      <div class="sec-intro center">
+        <div class="eyebrow eyebrow-dot">Included in Every Program</div>
+        <h2 class="display-md" style="margin-bottom:.5rem">The same science. The same standard.</h2>
+        <div class="g-rule center"></div>
+        <p class="body-lg" style="color:rgba(237,232,223,.42)">Regardless of duration, every GRASA program delivers the same clinical rigour, the same fermented millet quality, and the same physician-grade outcome reporting.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.3rem">
+        <div class="out-card">
+          <div class="out-marker">Free Assessment First</div>
+          <p class="out-desc" style="margin-top:.6rem">A 20-minute call before you commit. We review your labs and tell you honestly which program suits your health picture — or whether GRASA is right for you at all.</p>
+        </div>
+        <div class="out-card">
+          <div class="out-marker">Weekly Consultations</div>
+          <p class="out-desc" style="margin-top:.6rem">One clinical consultation per week for the full program duration. Nutrition team reviews your progress, adjusts protocol as needed, and keeps your outcome on track.</p>
+        </div>
+        <div class="out-card">
+          <div class="out-marker">Fermented Millet Supply</div>
+          <p class="out-desc" style="margin-top:.6rem">GRASA's proprietary fermented millet range delivered to you — calibrated to your phase of the protocol. The food is the medicine. Everything else supports it.</p>
+        </div>
+        <div class="out-card">
+          <div class="out-marker">Biomarker Tracking</div>
+          <p class="out-desc" style="margin-top:.6rem">Midpoint and final biomarker panels at scheduled checkpoints. We track hsCRP, HbA1c, liver enzymes, triglycerides, sleep quality, and energy — not just how you feel.</p>
+        </div>
+        <div class="out-card">
+          <div class="out-marker">WhatsApp Clinical Access</div>
+          <p class="out-desc" style="margin-top:.6rem">Direct access to your GRASA nutrition clinician between sessions. For questions, adjustments, or to flag anything that comes up during the program.</p>
+        </div>
+        <div class="out-card">
+          <div class="out-marker">Physician Outcome Report</div>
+          <p class="out-desc" style="margin-top:.6rem">A structured clinical summary at program end — formatted to share with your referring doctor. Baseline vs. final biomarkers, full outcome narrative, maintenance protocol.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Outcomes -->
+  <section class="section">
+    <div class="container">
+      <div class="sec-intro center">
+        <div class="eyebrow eyebrow-dot">What Changes · Across All Programs</div>
+        <h2 class="display-md" style="margin-bottom:.5rem">Measurable outcomes. Not promises.</h2>
+        <div class="g-rule center"></div>
+        <p class="body-lg" style="color:var(--muted)">These are tracked biomarker and clinical improvements observed across the GRASA protocol. Longer programs achieve deeper movement across all markers.</p>
+      </div>
+      <div class="outcomes">
+        <div class="out-card">
+          <div class="out-marker">hsCRP — Inflammaging</div>
+          <div class="out-change"><span class="out-before">2.0–6.0 mg/L</span><span class="out-arrow">→</span><span class="out-after">&lt; 1.0 mg/L</span></div>
+          <p class="out-desc">LPS translocation reduction + NF-κB suppression via polyphenols + SCFA-mediated immune recalibration. The primary biological aging marker.</p>
+        </div>
+        <div class="out-card">
+          <div class="out-marker">Gut Barrier Health</div>
+          <div class="out-change"><span class="out-before">Compromised</span><span class="out-arrow">→</span><span class="out-after">Restored</span></div>
+          <p class="out-desc">Butyrate-mediated tight-junction protein upregulation. Measurable in reduced bloating, improved digestion, and lowered LPS-driven inflammation within 2 weeks.</p>
+        </div>
+        <div class="out-card">
+          <div class="out-marker">Sleep Quality (PSQI)</div>
+          <div class="out-change"><span class="out-before">Disturbed (&gt;5)</span><span class="out-arrow">→</span><span class="out-after">Good (&lt;4)</span></div>
+          <p class="out-desc">Gut–brain axis restoration — serotonin precursor availability improves as microbiome diversity recovers. Often the first improvement patients notice.</p>
+        </div>
+        <div class="out-card">
+          <div class="out-marker">HbA1c</div>
+          <div class="out-change"><span class="out-before">6.0–8.0%</span><span class="out-arrow">→</span><span class="out-after">0.5–1.5% reduction</span></div>
+          <p class="out-desc">Post-prandial glucose dampening from low-GI fermented grain base. Propionate-mediated reduction in hepatic glucose output. Deeper in 9 &amp; 12-week programs.</p>
+        </div>
+        <div class="out-card">
+          <div class="out-marker">Energy &amp; Cognitive Fog</div>
+          <div class="out-change"><span class="out-before">Low &amp; persistent</span><span class="out-arrow">→</span><span class="out-after">Substantially improved</span></div>
+          <p class="out-desc">Mitochondrial efficiency recovery as inflammaging reduces. Serotonin pathway restoration. Typically the most reported patient improvement — within 2–3 weeks.</p>
+        </div>
+        <div class="out-card">
+          <div class="out-marker">Triglycerides</div>
+          <div class="out-change"><span class="out-before">160–300 mg/dL</span><span class="out-arrow">→</span><span class="out-after">100–160 mg/dL</span></div>
+          <p class="out-desc">Hepatic VLDL synthesis reduction via propionate. Dietary fat composition correction. Insulin sensitisation reducing lipogenesis drive.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-strip">
+    <div class="eyebrow eyebrow-dot">Not sure which program?</div>
+    <h2 class="display-md" style="margin-top:.6rem">The free assessment tells you.</h2>
+    <p class="body-lg">20 minutes. No commitment. We review your health picture and recommend the program that fits — or tell you if something else would serve you better.</p>
+    <div class="cta-btns">
+      <button class="btn btn-primary" onclick="go('contact')">Book Free Assessment →</button>
+      <button class="btn btn-outline" onclick="go('science')">Read the Science First</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     FOR DOCTORS
+════════════════════════════════════ -->
+<div class="page" id="page-doctors">
+  <section class="doc-hero">
+    <div>
+      <div class="eyebrow eyebrow-dot">For Diabetologists &amp; Endocrinologists · Delhi NCR</div>
+      <h1 class="display-lg" style="margin-bottom:1rem">A gut restoration adjunct for your metabolic patients.</h1>
+      <div class="g-rule"></div>
+      <p class="body-md" style="color:rgba(237,232,223,.45);margin-bottom:1.2rem">GRASA is designed to work alongside your pharmacotherapy. We address the gut–inflammaging upstream mechanism that drives your patients' metabolic presentations — while you manage the clinical pharmacology.</p>
+      <p class="body-md" style="color:rgba(237,232,223,.38);margin-bottom:2.2rem">Your pre-diabetic and metabolic patients leave with a diagnosis and a prescription. What they don't have is a structured protocol that corrects the gut dysbiosis driving their presentation — and someone monitoring it week by week. GRASA fills that gap.</p>
+
+      <div class="eyebrow" style="margin-bottom:.7rem">Referral Process</div>
+      <ol class="ref-list">
+        <li class="ref-item">
+          <div class="ref-body"><h4>Identify candidate patient</h4><p>HbA1c 6–8%, NAFLD Gr. 1–2, TG &gt; 160, chronic fatigue, or longevity-motivated. No exclusion criteria present.</p></div>
+        </li>
+        <li class="ref-item">
+          <div class="ref-body"><h4>Provide referral card</h4><p>GRASA Referral Cards available on request. Card explains the program, what to bring, and how to book the free 20-minute assessment.</p></div>
+        </li>
+        <li class="ref-item">
+          <div class="ref-body"><h4>Patient books free assessment</h4><p>20-minute call. GRASA reviews labs, confirms candidacy, explains protocol. No commitment required from patient at this stage.</p></div>
+        </li>
+        <li class="ref-item">
+          <div class="ref-body"><h4>Week 3 midpoint report to you</h4><p>Structured clinical summary: baseline vs. Week 3 biomarkers, protocol adherence, any flags needing physician attention. Formatted for patient notes.</p></div>
+        </li>
+        <li class="ref-item">
+          <div class="ref-body"><h4>Week 6 outcome report to you</h4><p>Full biomarker comparison including longevity markers. Physician-formatted. Maintenance recommendations included. Review call available on request.</p></div>
+        </li>
+      </ol>
+    </div>
+
+    <div>
+      <div class="promise-panel">
+        <h3>Our commitment to referring physicians</h3>
+        <ul class="promise-list">
+          <li>We do not modify or advise against any prescribed medication</li>
+          <li>We flag dietary-drug interaction concerns to you immediately</li>
+          <li>Clinical reports at Week 3 and Week 6 — physician-formatted</li>
+          <li>No marketing to your patients post-program without awareness</li>
+          <li>No referral commissions — clinical partnership, not commercial</li>
+          <li>Full Protocol Brief available before any referral agreement</li>
+          <li>Physician review call available at program end on request</li>
+        </ul>
+      </div>
+
+      <div class="ideal-panel" style="margin-top:1.4rem">
+        <div class="ideal-label">Ideal Referral Biomarker Profile</div>
+        <div class="bio-row"><span class="bio-marker">HbA1c</span><span class="bio-val val-warn">6.0 – 8.0%</span></div>
+        <div class="bio-row"><span class="bio-marker">Fatty Liver</span><span class="bio-val val-warn">Grade 1 or 2</span></div>
+        <div class="bio-row"><span class="bio-marker">Triglycerides</span><span class="bio-val val-warn">&gt; 160 mg/dL</span></div>
+        <div class="bio-row"><span class="bio-marker">hsCRP</span><span class="bio-val val-warn">&gt; 2.0 mg/L</span></div>
+        <div class="bio-row"><span class="bio-marker">Age</span><span class="bio-val" style="color:rgba(237,232,223,.6)">35 – 65</span></div>
+        <div class="bio-row"><span class="bio-marker">Geography</span><span class="bio-val" style="color:rgba(237,232,223,.6)">Delhi NCR only</span></div>
+        <div class="bio-row" style="border-bottom:none"><span class="bio-marker">Motivation</span><span class="bio-val val-ok">High — self-directed</span></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-strip">
+    <div class="eyebrow eyebrow-dot">Clinical documentation</div>
+    <h2 class="display-md" style="margin-top:.6rem">Request the GRASA<br>Clinical Protocol Brief</h2>
+    <p class="body-lg">Full clinical documentation — the inflammaging rationale, fermented millet mechanisms, protocol structure, and biomarker outcome methodology — before any referral discussion.</p>
+    <div class="cta-btns">
+      <a href="/cdn-cgi/l/email-protection#cea7a0a8a18ea9bcafbdafa8a1a1aabde0ada1a3f1bdbbaca4abadbaf39ebca1baa1ada1a2ee8cbca7aba8ee9cabbfbbabbdbaee2c4e5aee9ea6b7bda7ada7afa0" class="btn btn-primary">Email for Protocol Brief →</a>
+      <a href="/cdn-cgi/l/email-protection#365f58505976514457455750595952451855595b094543545c5355420b645350534444575a16755744521664534743534542" class="btn btn-outline">Request Referral Cards</a>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     CORPORATE
+════════════════════════════════════ -->
+<div class="page" id="page-corporate">
+  <section class="corp-hero">
+    <div>
+      <div class="eyebrow eyebrow-dot">Corporate Wellness · Delhi NCR</div>
+      <h1 class="display-lg">Your team's gut health<br>is your organisation's<br>productivity.</h1>
+      <p>Metabolic risk in the 35–55 workforce is widespread, largely invisible, and directly measurable in energy, cognitive performance, absenteeism, and healthcare costs. GRASA brings structured gut restoration to your workplace.</p>
+      <div style="display:flex;gap:1rem;flex-wrap:wrap">
+        <a href="/cdn-cgi/l/email-protection#771e19111837100516041611181813045914181a480402151d1214034a3418050718051603125720121b1b19120404573e1906021e050e" class="btn btn-primary">Get Corporate Pricing →</a>
+        <button class="btn btn-outline-dk" onclick="go('program')">See the Program</button>
+      </div>
+    </div>
+    <div class="corp-stats">
+      <div class="corp-stat"><div class="corp-stat-num">1 in 3</div><div class="corp-stat-lbl">urban executives have metabolic syndrome</div></div>
+      <div class="corp-stat"><div class="corp-stat-num">38%</div><div class="corp-stat-lbl">of Delhi NCR adults have fatty liver</div></div>
+      <div class="corp-stat"><div class="corp-stat-num">77M</div><div class="corp-stat-lbl">Indians with pre-diabetes today</div></div>
+      <div class="corp-stat"><div class="corp-stat-num">6 wks</div><div class="corp-stat-lbl">to measurable gut restoration</div></div>
+    </div>
+  </section>
+
+  <section class="section s-mid">
+    <div class="container">
+      <div class="sec-intro center">
+        <div class="eyebrow eyebrow-dot">What We Offer</div>
+        <h2 class="display-md" style="margin-bottom:.5rem">Three ways to bring GRASA<br>to your organisation</h2>
+        <div class="g-rule center"></div>
+      </div>
+      <div class="offer-grid">
+        <div class="offer-card">
+          <div class="offer-icon">🔬</div>
+          <h3>Metabolic Risk Screening Event</h3>
+          <p>90-minute on-site session. Employees complete a validated metabolic risk questionnaire with optional glucose and waist measurement. High-risk individuals receive a subsidised first consultation. HR receives a de-identified aggregate risk report.</p>
+        </div>
+        <div class="offer-card">
+          <div class="offer-icon">📦</div>
+          <h3>Corporate Wellness Pack Subscription</h3>
+          <p>Monthly fermented millet product packs delivered to office. Minimum 10 employees. Includes a monthly group Q&A session with GRASA clinical nutrition team. ₹1,800 per employee per month.</p>
+        </div>
+        <div class="offer-card">
+          <div class="offer-icon">🎯</div>
+          <h3>6-Week Group Program</h3>
+          <p>Cohort-based version of the GRASA 6-week protocol for groups of 10–30 employees. Group check-ins, shared accountability, individual biomarker tracking, and a group outcome report for HR at completion — ESG-ready.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section s-light">
+    <div class="container">
+      <div class="sec-intro center">
+        <div class="eyebrow eyebrow-dot" style="color:var(--muted)">How It Works</div>
+        <h2 class="display-md" style="margin-bottom:.5rem;color:var(--dark)">From inquiry to outcome<br>in four steps</h2>
+        <div class="g-rule center"></div>
+      </div>
+      <div class="process-row">
+        <div class="proc-step">
+          <div class="proc-num">01</div>
+          <h4>Initial call</h4>
+          <p>30-minute discovery call with GRASA corporate team. We understand your workforce profile, budget, and wellness goals.</p>
+        </div>
+        <div class="proc-step">
+          <div class="proc-num">02</div>
+          <h4>Program design</h4>
+          <p>We propose a tailored combination of screening, product packs, and program cohorts. You choose what fits your needs and budget.</p>
+        </div>
+        <div class="proc-step">
+          <div class="proc-num">03</div>
+          <h4>Delivery</h4>
+          <p>On-site events at your office. Product packs delivered to office address in Delhi NCR. Zero logistics burden on HR.</p>
+        </div>
+        <div class="proc-step">
+          <div class="proc-num">04</div>
+          <h4>Outcome report</h4>
+          <p>Aggregate health outcome report at program completion — de-identified, measurable, ESG-ready, suitable for annual wellness reporting.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-strip">
+    <div class="eyebrow eyebrow-dot">Get started</div>
+    <h2 class="display-md" style="margin-top:.6rem">Bring gut health<br>to your workforce.</h2>
+    <p class="body-lg">Email us with your team size and we'll send a corporate proposal within 48 hours. Delhi NCR only — Phase 1.</p>
+    <div class="cta-btns">
+      <a href="/cdn-cgi/l/email-protection#31585f575e715643504250575e5e55421f525e5c0e4244535b5452450c725e43415e435045541166545d5d5f54424211785f4044584348" class="btn btn-primary">Email for Corporate Proposal →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════
+     CONTACT
+════════════════════════════════════ -->
+<div class="page" id="page-contact">
+  <section class="contact-hero">
+    <div class="container">
+      <div class="eyebrow eyebrow-dot">Book Your Free Assessment</div>
+      <h1 class="display-lg" style="margin-top:.6rem">20 minutes. Free.<br>No commitment.</h1>
+      <p>We review your health picture — labs, symptoms, goals — and tell you honestly whether the GRASA 6-week program is right for you. The assessment is the first step, not a sales call.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="contact-layout">
+        <div class="form-wrap">
+          <h2>Assessment Request</h2>
+          <div class="form-sub">We'll contact you within 24 hours to schedule your call.</div>
+          <div class="fg-row">
+            <div class="fg"><label>Full Name</label><input type="text" placeholder="Rajesh Kumar"></div>
+            <div class="fg"><label>Age</label><input type="number" placeholder="44"></div>
+          </div>
+          <div class="fg-row">
+            <div class="fg"><label>Phone</label><input type="tel" placeholder="+91 98XXXXXXXX"></div>
+            <div class="fg"><label>Email</label><input type="email" placeholder="you@company.com"></div>
+          </div>
+          <div class="fg">
+            <label>What brings you here?</label>
+            <select>
+              <option>Seeking longevity &amp; anti-aging</option>
+              <option>Doctor flagged my labs</option>
+              <option>Pre-diabetes / insulin resistance</option>
+              <option>Chronic fatigue or energy decline</option>
+              <option>Sleep disturbance or cognitive fog</option>
+              <option>Fatty liver diagnosis</option>
+              <option>Weight / visceral fat concern</option>
+              <option>Physician referral</option>
+              <option>Corporate wellness program</option>
+              <option>General gut health &amp; prevention</option>
+            </select>
+          </div>
+          <div class="fg"><label>Most recent HbA1c (if known)</label><input type="text" placeholder="e.g. 6.4%  —  or 'don't know'"></div>
+          <div class="fg"><label>Current medications (optional)</label><input type="text" placeholder="e.g. Metformin 500mg — or 'none'"></div>
+          <div class="fg"><label>Anything else we should know?</label><textarea placeholder="Describe your main concern, any recent labs, or what outcome you're hoping for..."></textarea></div>
+          <button class="btn btn-primary" style="width:100%;justify-content:center">Submit Assessment Request →</button>
+          <p style="font-size:.68rem;color:var(--muted);margin-top:.8rem;line-height:1.65">Your information is kept strictly confidential and used only to prepare for your call.</p>
+        </div>
+
+        <div class="contact-info">
+          <h2>Contact</h2>
+          <div class="cinfo-item">
+            <div class="cinfo-ico">📍</div>
+            <div><span class="cinfo-lbl">Office</span><span class="cinfo-val">IDC INDIA, GL-7, Ashoka Estate, Barakhamba Road, Connaught Place, New Delhi – 110001</span></div>
+          </div>
+          <div class="cinfo-item">
+            <div class="cinfo-ico">📞</div>
+            <div><span class="cinfo-lbl">Phone</span><a href="tel:+919870263399" class="cinfo-val">+91 98702 63399</a></div>
+          </div>
+          <div class="cinfo-item">
+            <div class="cinfo-ico">✉️</div>
+            <div><span class="cinfo-lbl">Email</span><a href="/cdn-cgi/l/email-protection#82ebece4edc2e5f0e3f1e3e4edede6f1ace1edef" class="cinfo-val"><span class="__cf_email__" data-cfemail="3950575f56795e4b584a585f56565d4a175a5654">[email&#160;protected]</span></a></div>
+          </div>
+          <div class="cinfo-item">
+            <div class="cinfo-ico">🏥</div>
+            <div><span class="cinfo-lbl">Physician Referrals &amp; Protocol Brief</span><a href="/cdn-cgi/l/email-protection#c5acaba3aa85a2b7a4b6a4a3aaaaa1b6eba6aaa8fab6b0a7afa0a6b1f895adbcb6aca6aca4abe58cabb4b0acb7bc" class="cinfo-val"><span class="__cf_email__" data-cfemail="bed7d0d8d1fed9ccdfcddfd8d1d1dacd90ddd1d3">[email&#160;protected]</span></a></div>
+          </div>
+          <div class="cinfo-item">
+            <div class="cinfo-ico">🏢</div>
+            <div><span class="cinfo-lbl">Corporate Wellness</span><a href="/cdn-cgi/l/email-protection#8de4e3ebe2cdeaffecfeecebe2e2e9fea3eee2e0b2fef8efe7e8eef9b0cee2fffde2ffecf9e8adc4e3fcf8e4fff4" class="cinfo-val"><span class="__cf_email__" data-cfemail="c9a0a7afa689aebba8baa8afa6a6adbae7aaa6a4">[email&#160;protected]</span></a></div>
+          </div>
+
+          <div class="bring-box">
+            <h3>What to bring to your call</h3>
+            <p>If you have recent labs — HbA1c, fasting glucose, lipid panel, liver enzymes (ALT/AST), or ultrasound reports — email them before the call. We review them in advance and make the 20 minutes count. No labs? No problem.</p>
+            <a href="/cdn-cgi/l/email-protection#acc5c2cac3eccbdecddfcdcac3c3c8df82cfc3c193dfd9cec6c9cfd891fcdec981eddfdfc9dfdfc1c9c2d88ce0cdcedf" class="btn btn-outline" style="font-size:.58rem;padding:.7rem 1.4rem;display:inline-block;margin-top:.5rem">Email Your Labs Ahead →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER ──────────────────────────── -->
+<footer>
+  <div class="foot-brand">
+    <div class="wordmark">GRASA</div>
+    <p>Longevity and disease reversal through gut health. Fermented millet science. Precision nutrition arm of MediCAPS. Delhi NCR.</p>
+    <div class="reg">GRASA MILLETS AND FOODS PRIVATE LIMITED<br>FSSAI Reg. No. 23325011007087</div>
+  </div>
+  <div class="foot-col">
+    <h4>The Program</h4>
+    <ul>
+      <li><button onclick="go('program')">6-Week Protocol</button></li>
+      <li><button onclick="go('program')">Phase Breakdown</button></li>
+      <li><button onclick="go('program')">Outcomes</button></li>
+      <li><button onclick="go('contact')">Book Assessment</button></li>
+    </ul>
+  </div>
+  <div class="foot-col">
+    <h4>Products</h4>
+    <ul>
+      <li><button onclick="go('products')">Retail Products</button></li>
+      <li><button onclick="go('products')">Program Packs</button></li>
+      <li><button onclick="go('products')">Corporate Bundle</button></li>
+    </ul>
+  </div>
+  <div class="foot-col">
+    <h4>Clinical</h4>
+    <ul>
+      <li><button onclick="go('science')">The Science</button></li>
+      <li><button onclick="go('science')">Inflammaging</button></li>
+      <li><button onclick="go('doctors')">For Doctors</button></li>
+      <li><button onclick="go('doctors')">Referral Protocol</button></li>
+    </ul>
+  </div>
+  <div class="foot-col">
+    <h4>Connect</h4>
+    <ul>
+      <li><a href="tel:+919870263399">+91 98702 63399</a></li>
+      <li><a href="/cdn-cgi/l/email-protection#8de4e3ebe2cdeaffecfeecebe2e2e9fea3eee2e0"><span class="__cf_email__" data-cfemail="8de4e3ebe2cdeaffecfeecebe2e2e9fea3eee2e0">[email&#160;protected]</span></a></li>
+      <li><button onclick="go('corporate')">Corporate Wellness</button></</li>
+      <li><button onclick="go('contact')">Book Assessment</button></li>
+    </ul>
+  </div>
+</footer>
+<div class="foot-bottom">
+  <p>© 2026 GRASA MILLETS AND FOODS PRIVATE LIMITED · All rights reserved · Precision Nutrition Arm of MediCAPS</p>
+  <p>grasafoods.com · New Delhi, India</p>
+</div>
+
+<script>
+function go(name) {
+  document.querySelectorAll('.page').forEach(function(p){ p.classList.remove('active'); });
+  document.querySelectorAll('.nav-links button').forEach(function(b){ b.classList.remove('active'); });
+  var pg = document.getElementById('page-' + name);
+  if (pg) { pg.classList.add('active'); window.scrollTo({top:0, behavior:'smooth'}); }
+  var btn = document.getElementById('n-' + name);
+  if (btn) btn.classList.add('active');
+}
+
+function switchTab(name, el) {
+  document.querySelectorAll('.tab-pane').forEach(function(t){ t.classList.remove('on'); });
+  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('on'); });
+  var pane = document.getElementById('tab-' + name);
+  if (pane) pane.classList.add('on');
+  el.classList.add('on');
+}
+</script>
+</body>
+</html>
